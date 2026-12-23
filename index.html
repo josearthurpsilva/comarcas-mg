@@ -51,6 +51,11 @@ text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
 .selo+.selo{margin-left:4px}.selo.antiga{background:#fdeccd;color:#7a4b00}.selo.falta{background:#fbe0e0;color:#8a1f1f}.selo.neutro{background:#eceff3;color:#444}
 .tag{font:normal 11px Calibri,Segoe UI,sans-serif;background:#fdeccd;color:#7a4b00;border-radius:999px;padding:0 7px;white-space:nowrap}
 #alca{display:none}
+#mudou{font:inherit;color:#fff;background:none;border:1px solid #ffffff80;border-radius:999px;padding:0 10px;cursor:pointer}
+#historico{border:0;border-radius:12px;padding:18px 22px;max-width:520px;width:88%;max-height:80vh;box-shadow:0 8px 30px #0005}
+#historico::backdrop{background:#0006}#historico h2{margin:0 0 6px;color:#12294d;font-size:19px}
+#historico h3{margin:14px 0 4px;font-size:15px}#historico ul{margin:0;padding-left:18px;font-size:14px}#historico li{margin-bottom:4px}
+#historico form{text-align:right;margin-top:12px}#historico form button{font:inherit;padding:5px 16px;border:0;border-radius:6px;background:#12294d;color:#fff;cursor:pointer}
 @media screen and (max-width:700px){
 body{height:100dvh}header{padding:7px 12px;display:block}header h1{font-size:18px}header small{display:block;font-size:11px;line-height:1.3}
 #corpo{flex-direction:column}#mapa{order:0;flex:1;min-height:0}
@@ -66,7 +71,8 @@ input{font-size:16px}.r{padding:11px 8px}.lista summary,.pj summary{padding:11px
 #mapa,#busca,#res,#listas,#modos,#leg,.botoes,#alca{display:none}body.so-resumo .literal{display:none}a.res::after{content:" (" attr(href) ")";word-break:break-all}.pj{break-inside:auto}.pj summary,.atrib .sub{break-after:avoid}.atrib li{break-inside:avoid}
 .literal summary{font-weight:bold;list-style:none}}
 </style></head><body>
-<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão de teste · atualizado em 23/12/2026</small></header>
+<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.2 · atualizado em 23/12/2026 · <button id="mudou">O que mudou</button></small></header>
+<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
 <div id="corpo"><div id="lado"><button id="alca" aria-label="Aumentar ou diminuir o painel"></button>
 <input id="busca" placeholder="Buscar comarca ou município" autocomplete="off"><div id="res"></div>
 <div id="listas"></div>
@@ -195,6 +201,7 @@ function painel(estado){
 document.getElementById('alca').onclick=()=>painel(document.body.classList.contains('cheio')?'':document.body.classList.contains('meio')?'cheio':'meio');
 // ao digitar, o painel sobe para mostrar o resultado acima do teclado
 document.getElementById('busca').addEventListener('focus',()=>{if(celular.matches)painel('cheio')});
+document.getElementById('mudou').onclick=()=>document.getElementById('historico').showModal();
 const listas=document.getElementById('listas');
 for(const [ent,titulo] of [['1ª','1ª entrância'],['2ª','2ª entrância'],['Especial','Entrância especial']]){
  const nomes=Object.keys(D).filter(c=>D[c].ent===ent).sort((a,b)=>a.localeCompare(b,'pt-BR'));
