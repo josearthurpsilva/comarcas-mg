@@ -51,7 +51,7 @@ text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
 .selo+.selo{margin-left:4px}.selo.antiga{background:#fdeccd;color:#7a4b00}.selo.falta{background:#fbe0e0;color:#8a1f1f}.selo.neutro{background:#eceff3;color:#444}
 .tag{font:normal 11px Calibri,Segoe UI,sans-serif;background:#fdeccd;color:#7a4b00;border-radius:999px;padding:0 7px;white-space:nowrap}
 #alca{display:none}
-#mudou{font:inherit;color:#fff;background:none;border:1px solid #ffffff80;border-radius:999px;padding:0 10px;cursor:pointer}
+#mudou,#erro-geral{font:inherit;color:#fff;background:none;border:1px solid #ffffff80;border-radius:999px;padding:0 10px;cursor:pointer}
 #historico{border:0;border-radius:12px;padding:18px 22px;max-width:520px;width:88%;max-height:80vh;box-shadow:0 8px 30px #0005}
 #historico::backdrop{background:#0006}#historico h2{margin:0 0 6px;color:#12294d;font-size:19px}
 #historico h3{margin:14px 0 4px;font-size:15px}#historico ul{margin:0;padding-left:18px;font-size:14px}#historico li{margin-bottom:4px}
@@ -68,11 +68,11 @@ input{font-size:16px}.r{padding:11px 8px}.lista summary,.pj summary{padding:11px
 }
 @media print{body{display:block;height:auto}header{background:none;color:#000;padding:0 0 8px;border-bottom:2px solid #000}
 #corpo{display:block}#lado{width:auto;overflow:visible;border:0;padding:0}
-#mapa,#busca,#res,#listas,#modos,#leg,.botoes,#alca{display:none}body.so-resumo .literal{display:none}a.res::after{content:" (" attr(href) ")";word-break:break-all}.pj{break-inside:auto}.pj summary,.atrib .sub{break-after:avoid}.atrib li{break-inside:avoid}
+#mapa,#busca,#res,#listas,#modos,#leg,.botoes,#alca,header button{display:none}body.so-resumo .literal{display:none}a.res::after{content:" (" attr(href) ")";word-break:break-all}.pj{break-inside:auto}.pj summary,.atrib .sub{break-after:avoid}.atrib li{break-inside:avoid}
 .literal summary{font-weight:bold;list-style:none}}
 </style></head><body>
-<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.2 · atualizado em 23/12/2026 · <button id="mudou">O que mudou</button></small></header>
-<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
+<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.3 · atualizado em 23/12/2026 · <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
+<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
 <div id="corpo"><div id="lado"><button id="alca" aria-label="Aumentar ou diminuir o painel"></button>
 <input id="busca" placeholder="Buscar comarca ou município" autocomplete="off"><div id="res"></div>
 <div id="listas"></div>
@@ -166,7 +166,7 @@ function mostrar(c,zoom){
  const quadro=(valor,um,varios)=>'<div class="q"><b>'+(valor===null||valor===''?'–':esc(valor))+'</b><small>'+(valor===1?um:varios)+'</small></div>';
  const selo={'1ª':['1ª entrância','#dbe8f4','#12406b'],'2ª':['2ª entrância','#fdf3bd','#6b5200'],'Especial':['Entrância especial','#dcefe3','#0b4f2c']}[v.ent]||['Entrância não informada','#eee','#444'];
  document.getElementById('ficha').innerHTML='<div class="topo"><div><h2>'+esc(c)+'</h2><span class="selo" style="background:'+selo[1]+';color:'+selo[2]+'">'+selo[0]+'</span>'+selos(c,v)+'</div>'+
- '<div class="botoes"><button onclick="imprimir(true)">Imprimir resumo</button><button onclick="imprimir(false)">Imprimir completa</button></div></div>'+
+ '<div class="botoes"><button onclick="imprimir(true)">Imprimir resumo</button><button onclick="imprimir(false)">Imprimir completa</button><button class="erro">⚠ Informar erro</button></div></div>'+
  '<div class="quadros">'+quadro(v.cargos,'cargo','cargos')+quadro(v.promot,'promotoria','promotorias')+quadro(v.mun.length,'município','municípios')+'</div>'+
  (v.providos===null||v.providos===''?'':'<p class="providos">Cargos providos: <b>'+esc(v.providos)+'</b></p>')+
  '<div class="rotulo">Municípios</div><div class="chips">'+v.mun.map(m=>'<span>'+esc(m[0])+'</span>').join('')+'</div>'+
@@ -181,6 +181,15 @@ function mostrar(c,zoom){
 }
 // na impressão, todas as promotorias saem abertas
 let fechadas=[];
+// formulário do Google para avisos de erro: comarca e versão já vão preenchidas
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMGeWlBgIv-eXpHw9qCiBH4BnHqyGZ-kgaUBk8c400pOPiwQ/viewform';
+function informarErro(comarca){
+ const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.3'});
+ if(comarca)q.set('entry.1790211102',comarca);
+ window.open(FORM+'?'+q,'_blank','noopener');
+}
+document.getElementById('erro-geral').onclick=()=>informarErro('');
+document.getElementById('ficha').addEventListener('click',e=>{if(e.target.closest('.erro'))informarErro(sel)});
 function imprimir(soResumo){document.body.classList.toggle('so-resumo',soResumo);window.print()}
 window.addEventListener('beforeprint',()=>{fechadas=[...document.querySelectorAll(document.body.classList.contains('so-resumo')?'.pj:not([open])':'.pj:not([open]),.literal:not([open])')];fechadas.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{fechadas.forEach(d=>d.open=false);document.body.classList.remove('so-resumo')});
