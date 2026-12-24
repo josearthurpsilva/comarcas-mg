@@ -437,6 +437,21 @@ document.getElementById('busca').oninput=e=>{
  grupo('Comarcas e municípios',lugares,o=>esc(o[1]),o=>mostrar(o[0],true));
  grupo('Promotores',pessoas,p=>esc(p.nome)+(p.subst?' <em class="tag">substituto</em>':'')+'<small>'+esc(p.lugar)+' · '+esc(p.c)+'</small>',mostrarPromotor);
 };
+// clique fora (ou Esc) encerra a pesquisa; só vale se o clique também começou fora (selecionar o texto digitado não encerra)
+{
+ const caixa=document.getElementById('busca'),res=document.getElementById('res');let comecouFora=false;
+ const fora=e=>!e.target.closest('#busca,#res');
+ const encerrar=()=>{caixa.value='';res.innerHTML='';caixa.blur()};
+ // na fase de captura: o mapa interrompe os cliques nas comarcas antes de chegarem ao documento
+ document.addEventListener('pointerdown',e=>{comecouFora=fora(e)},true);
+ document.addEventListener('click',e=>{
+  if(!comecouFora||!fora(e))return;
+  const pesquisando=caixa.value||document.activeElement===caixa;encerrar();
+  // no celular, tocar no mapa também baixa o painel, que tinha subido para a pesquisa
+  if(pesquisando&&celular.matches&&e.target.closest('#mapa'))painel(sel?'meio':'');
+ },true);
+ caixa.addEventListener('keydown',e=>{if(e.key==='Escape')encerrar()});
+}
 // Nomes conforme o zoom: as maiores comarcas têm prioridade e um nome nunca cobre outro
 const rotulos=L.layerGroup().addTo(mapa),regua=document.createElement('canvas').getContext('2d');
 let fila=null;
