@@ -79,8 +79,8 @@ input{font-size:16px}.r{padding:11px 8px}.lista summary,.pj summary{padding:11px
 .pr.bh{display:block}.pr.bh>b{display:block;margin-bottom:2px}.pr .vz{color:#6b717b;font-style:italic}.tag.ni{background:#eceff3;color:#444}
 #ficha .nota{font-size:12px;color:#666}
 </style></head><body>
-<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.4 · atualizado em 24/12/2026 · <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
-<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
+<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.5 · atualizado em 24/12/2026 · <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
+<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.5 · 24/12/2026</h3><ul><li>Botão &quot;Mostrar ruas&quot; no mapa: exibe ruas, avenidas e rodovias ao fundo, com as cores das comarcas mais leves</li></ul><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
 <div id="corpo"><div id="lado"><button id="alca" aria-label="Aumentar ou diminuir o painel"></button>
 <input id="busca" placeholder="Buscar comarca ou município" autocomplete="off"><div id="res"></div>
 <div id="listas"></div>
@@ -244,7 +244,7 @@ let fechadas=[];
 // formulário do Google para avisos de erro: comarca e versão já vão preenchidas
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMGeWlBgIv-eXpHw9qCiBH4BnHqyGZ-kgaUBk8c400pOPiwQ/viewform';
 function informarErro(comarca){
- const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.4'});
+ const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.5'});
  if(comarca)q.set('entry.1790211102',comarca);
  window.open(FORM+'?'+q,'_blank','noopener');
 }
