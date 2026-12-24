@@ -11,6 +11,8 @@ header h1{font-size:21px;margin:0}header small{opacity:.8;font-size:13px}
 #lado{width:360px;overflow:auto;padding:16px;box-sizing:border-box;border-right:1px solid #ccc}
 #mapa{flex:1;background:#eef2f5}
 .leaflet-interactive:focus{outline:none}
+#ruas{font:inherit;font-size:15px;padding:7px 14px;cursor:pointer;background:#fff;color:#12294d;border:1px solid #c6ccd6;border-radius:8px;box-shadow:0 1px 5px #0003}
+#ruas[aria-pressed=true]{background:#12294d;color:#fff;border-color:#12294d}
 h2{margin:14px 0 4px} #ficha p{white-space:pre-line}
 input{width:100%;box-sizing:border-box;padding:8px;font-size:15px}
 .r{padding:5px;cursor:pointer;border-bottom:1px solid #eee}.r:hover{background:#eef}
@@ -64,7 +66,7 @@ body.meio #lado{height:62%}body.cheio #lado{height:94%}
 #alca{display:block;position:sticky;top:0;z-index:2;width:calc(100% + 28px);margin:0 -14px 6px;height:30px;border:0;background:#fff;cursor:pointer}
 #alca::after{content:"";display:block;width:46px;height:5px;border-radius:3px;background:#c3c9d3;margin:0 auto}
 input{font-size:16px}.r{padding:11px 8px}.lista summary,.pj summary{padding:11px 8px}.botoes button{padding:8px 10px}
-.leaflet-control-zoom{display:none}
+.leaflet-control-zoom{display:none}.leaflet-bottom{bottom:14px}
 }
 @media print{body{display:block;height:auto}header{background:none;color:#000;padding:0 0 8px;border-bottom:2px solid #000}
 #corpo{display:block}#lado{width:auto;overflow:visible;border:0;padding:0}
@@ -77,8 +79,8 @@ input{font-size:16px}.r{padding:11px 8px}.lista summary,.pj summary{padding:11px
 .pr.bh{display:block}.pr.bh>b{display:block;margin-bottom:2px}.pr .vz{color:#6b717b;font-style:italic}.tag.ni{background:#eceff3;color:#444}
 #ficha .nota{font-size:12px;color:#666}
 </style></head><body>
-<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.4 · atualizado em 24/12/2026 · <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
-<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
+<header><h1>Comarcas</h1><small>Levantamento não oficial · confira sempre nas fontes · versão 0.5 · atualizado em 24/12/2026 · <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
+<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.5 · 24/12/2026</h3><ul><li>Botão &quot;Mostrar ruas&quot; no mapa: exibe ruas, avenidas e rodovias ao fundo, com as cores das comarcas mais leves</li></ul><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
 <div id="corpo"><div id="lado"><button id="alca" aria-label="Aumentar ou diminuir o painel"></button>
 <input id="busca" placeholder="Buscar comarca ou município" autocomplete="off"><div id="res"></div>
 <div id="listas"></div>
@@ -121,10 +123,46 @@ function legenda(){
   ?'<div class="linha"><small>Cargos de promotor</small></div>'+Object.entries(FAIXAS).map(([e,fx])=>'<div class="linha"><b class="ent">'+e+'</b>'+fx.map(f=>item(f[1],f[2])).join('')+'</div>').join('')
   :'<div class="linha">'+['1ª','2ª','Especial'].map(e=>item(COR[e],e)).join('')+'</div>';
 }
-const mapa=L.map('mapa',{zoomSnap:.25}).setView([-18.5,-44.6],6);
+const mapa=L.map('mapa',{zoomSnap:.25,maxZoom:19}).setView([-18.5,-44.6],6);
 const camadas={};let sel=null;
-const estilo=(c,on)=>({fillColor:on?'#d32f2f':corDe(D[c]),fillOpacity:.95,color:'#fff',weight:.5,opacity:.7});
+// com as ruas ligadas, a cor da comarca vira só um véu sobre o mapa de fundo
+let comRuas=false;
+const estilo=(c,on)=>({fillColor:on?'#d32f2f':corDe(D[c]),fillOpacity:comRuas?(on?.1:.14):.95,color:comRuas?'#6b7684':'#fff',weight:.5,opacity:.7});
 function pintar(c,on){(camadas[c]||[]).forEach(l=>l.setStyle(estilo(c,on)))}
+// ruas do OpenStreetMap, servidas pelo OpenFreeMap: só são baixadas quando o botão é ligado.
+// Esse serviço funciona também com o arquivo aberto direto do computador.
+let ruas=null,baixandoRuas=null;
+const trazer=(tag,attrs)=>new Promise((ok,falha)=>{const e=document.createElement(tag);e.onload=ok;e.onerror=()=>{e.remove();falha()};Object.assign(e,attrs);document.head.appendChild(e)});
+async function prepararRuas(){
+ await Promise.all([trazer('link',{rel:'stylesheet',href:'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css'}),trazer('script',{src:'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js'})]);
+ await trazer('script',{src:'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js'});
+ const r=await fetch('https://tiles.openfreemap.org/styles/bright');if(!r.ok)throw 0;
+ const style=await r.json();
+ // o nome da sede já é escrito pelo nosso mapa: tira o do fundo, para não aparecer duas vezes
+ const semSede=['!',['in',['get','name'],['literal',Object.keys(D)]]];
+ // pontos de ônibus e nome do estado só poluem
+ style.layers=style.layers.filter(l=>l.id!=='poi_transit'&&l.id!=='label_state');
+ for(const l of style.layers)if(/^label_(city|city_capital|town|village)$/.test(l.id))l.filter=l.filter?['all',l.filter,semSede]:semSede;
+ return L.maplibreGL({style,attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dados: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}});
+}
+async function alternarRuas(){
+ const b=document.getElementById('ruas');
+ comRuas=!comRuas;b.setAttribute('aria-pressed',comRuas);b.textContent='Mostrar ruas';
+ if(comRuas&&!ruas){
+  b.textContent='Carregando ruas…';
+  try{ruas=await(baixandoRuas=baixandoRuas||prepararRuas())}catch(e){baixandoRuas=null}
+  if(!ruas&&comRuas){comRuas=false;b.setAttribute('aria-pressed','false');b.textContent='Ruas indisponíveis. Tentar de novo';return}
+  if(comRuas)b.textContent='Mostrar ruas';
+ }
+ if(ruas){if(comRuas){if(!mapa.hasLayer(ruas))ruas.addTo(mapa)}else ruas.remove()}
+ for(const c in camadas)pintar(c,c===sel);
+}
+const botaoRuas=L.control({position:'topright'});
+botaoRuas.onAdd=()=>{
+ const b=L.DomUtil.create('button');b.id='ruas';b.type='button';b.textContent='Mostrar ruas';b.setAttribute('aria-pressed','false');
+ L.DomEvent.disableClickPropagation(b);b.onclick=alternarRuas;return b;
+};
+botaoRuas.addTo(mapa);
 // uma atribuição por item; percentuais em destaque; títulos de cargo ou de área separados
 function itens(texto){
  let h='',aberta=false;
@@ -206,7 +244,7 @@ let fechadas=[];
 // formulário do Google para avisos de erro: comarca e versão já vão preenchidas
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMGeWlBgIv-eXpHw9qCiBH4BnHqyGZ-kgaUBk8c400pOPiwQ/viewform';
 function informarErro(comarca){
- const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.4'});
+ const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.5'});
  if(comarca)q.set('entry.1790211102',comarca);
  window.open(FORM+'?'+q,'_blank','noopener');
 }
