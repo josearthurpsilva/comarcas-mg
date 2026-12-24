@@ -123,20 +123,38 @@ function legenda(){
   ?'<div class="linha"><small>Cargos de promotor</small></div>'+Object.entries(FAIXAS).map(([e,fx])=>'<div class="linha"><b class="ent">'+e+'</b>'+fx.map(f=>item(f[1],f[2])).join('')+'</div>').join('')
   :'<div class="linha">'+['1ª','2ª','Especial'].map(e=>item(COR[e],e)).join('')+'</div>';
 }
-const mapa=L.map('mapa',{zoomSnap:.25}).setView([-18.5,-44.6],6);
+const mapa=L.map('mapa',{zoomSnap:.25,maxZoom:19}).setView([-18.5,-44.6],6);
 const camadas={};let sel=null;
 // com as ruas ligadas, a cor da comarca vira só um véu sobre o mapa de fundo
 let comRuas=false;
 const estilo=(c,on)=>({fillColor:on?'#d32f2f':corDe(D[c]),fillOpacity:comRuas?(on?.1:.14):.95,color:comRuas?'#6b7684':'#fff',weight:.5,opacity:.7});
 function pintar(c,on){(camadas[c]||[]).forEach(l=>l.setStyle(estilo(c,on)))}
-// ruas do OpenStreetMap: só são baixadas quando o botão é ligado
-const ruas=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
-function alternarRuas(){
- comRuas=!comRuas;
- const b=document.getElementById('ruas');b.setAttribute('aria-pressed',comRuas);
- // as imagens das ruas só ficam nítidas em zoom inteiro
- mapa.options.zoomSnap=comRuas?1:.25;
- if(comRuas){ruas.addTo(mapa);mapa.setZoom(Math.round(mapa.getZoom()))}else ruas.remove();
+// ruas do OpenStreetMap, servidas pelo OpenFreeMap: só são baixadas quando o botão é ligado.
+// Esse serviço funciona também com o arquivo aberto direto do computador.
+let ruas=null,baixandoRuas=null;
+const trazer=(tag,attrs)=>new Promise((ok,falha)=>{const e=document.createElement(tag);e.onload=ok;e.onerror=()=>{e.remove();falha()};Object.assign(e,attrs);document.head.appendChild(e)});
+async function prepararRuas(){
+ await Promise.all([trazer('link',{rel:'stylesheet',href:'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css'}),trazer('script',{src:'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js'})]);
+ await trazer('script',{src:'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js'});
+ const r=await fetch('https://tiles.openfreemap.org/styles/bright');if(!r.ok)throw 0;
+ const style=await r.json();
+ // o nome da sede já é escrito pelo nosso mapa: tira o do fundo, para não aparecer duas vezes
+ const semSede=['!',['in',['get','name'],['literal',Object.keys(D)]]];
+ // pontos de ônibus e nome do estado só poluem
+ style.layers=style.layers.filter(l=>l.id!=='poi_transit'&&l.id!=='label_state');
+ for(const l of style.layers)if(/^label_(city|city_capital|town|village)$/.test(l.id))l.filter=l.filter?['all',l.filter,semSede]:semSede;
+ return L.maplibreGL({style,attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Dados: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}});
+}
+async function alternarRuas(){
+ const b=document.getElementById('ruas');
+ comRuas=!comRuas;b.setAttribute('aria-pressed',comRuas);b.textContent='Mostrar ruas';
+ if(comRuas&&!ruas){
+  b.textContent='Carregando ruas…';
+  try{ruas=await(baixandoRuas=baixandoRuas||prepararRuas())}catch(e){baixandoRuas=null}
+  if(!ruas&&comRuas){comRuas=false;b.setAttribute('aria-pressed','false');b.textContent='Ruas indisponíveis. Tentar de novo';return}
+  if(comRuas)b.textContent='Mostrar ruas';
+ }
+ if(ruas){if(comRuas){if(!mapa.hasLayer(ruas))ruas.addTo(mapa)}else ruas.remove()}
  for(const c in camadas)pintar(c,c===sel);
 }
 const botaoRuas=L.control({position:'topright'});
