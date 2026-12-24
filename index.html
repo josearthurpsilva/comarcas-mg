@@ -148,6 +148,9 @@ input{font-size:14.5px;height:40px;padding-left:38px;background-position:12px 50
 .atrib{font-size:13px;line-height:1.45}.atrib .sub{font-size:12.5px}.pct{font-size:12px}
 .pj .aviso,.pj .fonte,#ficha .nota,.tag{font-size:11.5px}.literal summary,.fonte a{font-size:12px}
 .pr{font-size:13.5px;padding:6px 4px}
+#res .grupo{font-size:12px;font-weight:600;color:#566270;padding:12px 12px 4px}#res .r small{display:block;font-size:12px;color:#566270;margin-top:1px}
+#res .mais{font:inherit;font-size:13px;font-weight:500;color:var(--marca);background:none;border:0;padding:9px 12px;cursor:pointer}#res .nada{font-size:13px;color:#465362;margin:12px 12px 4px}
+.pr .achado{background:#d5e8e6;box-shadow:0 0 0 4px #d5e8e6;border-radius:3px;font-weight:600}
 body.ficha #voltar{display:block}body.ficha #listas{display:none}body.ficha .topo{border:0;padding-top:0;margin-top:10px}
 @media screen and (min-width:701px){
 #corpo{position:absolute;inset:0}#mapa{position:absolute;inset:0}
@@ -161,10 +164,10 @@ header h1{font-size:20px;font-weight:650}#mudou,#erro-geral{font-size:12px;paddi
 @media screen and (max-width:700px){header{background:var(--marca)}#lado{padding:0 16px 24px}input{font-size:16px;height:44px}.lista summary,.r,.pj>summary{padding-top:11px;padding-bottom:11px}.botoes button{padding:8px 10px}#voltar{padding:10px 0 4px}.abas button{padding:10px 6px}}}
 @media print{#voltar,#cartao{display:none}}
 </style></head><body>
-<header><h1>Comarcas</h1><small><span class="av">Levantamento não oficial · confira sempre nas fontes</span> <span class="vs">Versão 0.6.1 · atualizado em 24/12/2026</span> <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
-<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.6.1 · 24/12/2026</h3><ul><li>A janela &quot;O que mudou&quot; também fecha com um clique fora dela</li></ul><h3>Versão 0.6 · 24/12/2026</h3><ul><li>Novo visual: o mapa ocupa a tela toda, com a busca e a ficha em um painel por cima</li><li>A comarca escolhida mantém a cor da entrância e ganha um contorno escuro</li><li>Botão &quot;Ver todas as comarcas&quot;, para fechar a ficha e voltar ao estado inteiro</li></ul><h3>Versão 0.5 · 24/12/2026</h3><ul><li>Botão &quot;Mostrar ruas&quot; no mapa: exibe ruas, avenidas e rodovias ao fundo, com as cores das comarcas mais leves</li></ul><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
+<header><h1>Comarcas</h1><small><span class="av">Levantamento não oficial · confira sempre nas fontes</span> <span class="vs">Versão 0.7 · atualizado em 24/12/2026</span> <button id="mudou">O que mudou</button> <button id="erro-geral">Informar erro</button></small></header>
+<dialog id="historico"><h2>Histórico de versões</h2><h3>Versão 0.7 · 24/12/2026</h3><ul><li>A busca também encontra promotores, por qualquer parte do nome; o clique abre a comarca com o nome destacado</li></ul><h3>Versão 0.6.1 · 24/12/2026</h3><ul><li>A janela &quot;O que mudou&quot; também fecha com um clique fora dela</li></ul><h3>Versão 0.6 · 24/12/2026</h3><ul><li>Novo visual: o mapa ocupa a tela toda, com a busca e a ficha em um painel por cima</li><li>A comarca escolhida mantém a cor da entrância e ganha um contorno escuro</li><li>Botão &quot;Ver todas as comarcas&quot;, para fechar a ficha e voltar ao estado inteiro</li></ul><h3>Versão 0.5 · 24/12/2026</h3><ul><li>Botão &quot;Mostrar ruas&quot; no mapa: exibe ruas, avenidas e rodovias ao fundo, com as cores das comarcas mais leves</li></ul><h3>Versão 0.4 · 24/12/2026</h3><ul><li>Aba &quot;Promotores&quot; na ficha da comarca, com nome e promotoria, conforme a lista do Portal da Transparência do MPMG de 24/12/2026</li><li>Indicação de promotor substituto e de promotoria não instalada</li></ul><h3>Versão 0.3 · 23/12/2026</h3><ul><li>Botão &quot;Informar erro&quot; na ficha da comarca e no cabeçalho, com formulário</li></ul><h3>Versão 0.2 · 23/12/2026</h3><ul><li>Selo &quot;Ato da PGJ: a confirmar&quot; nas comarcas e promotorias que dependem desses atos</li><li>Divergências entre o número de promotorias e de cargos registradas nas observações</li><li>Belo Horizonte: conferência parcial, com correções na 16ª, 25ª e 26ª Promotorias</li><li>Belo Horizonte: inclusão da 24ª Promotoria e de trechos da Resolução CAPJ nº 17/2018 na 9ª e na 18ª</li><li>Número da versão no cabeçalho e histórico de alterações</li></ul><h3>Versão 0.1 · 23/12/2026</h3><ul><li>Primeira publicação do mapa</li></ul><form method="dialog"><button>Fechar</button></form></dialog>
 <div id="corpo"><div id="lado"><button id="alca" aria-label="Aumentar ou diminuir o painel"></button>
-<input id="busca" placeholder="Buscar comarca ou município" autocomplete="off"><div id="res"></div>
+<input id="busca" placeholder="Buscar comarca, município ou promotor" aria-label="Buscar comarca, município ou promotor" autocomplete="off"><div id="res"></div>
 <div id="listas"></div>
 <div id="modos"><div class="seg" role="group" aria-label="Colorir o mapa por"><button data-m="entrancia" aria-pressed="true">Entrância</button><button data-m="cargos" aria-pressed="false">Cargos</button></div></div>
 <div class="leg" id="leg"></div><div id="ficha"><p>Clique no mapa ou use a busca.</p></div></div>
@@ -176,7 +179,7 @@ const PROM={"data":"24/12/2026","c":{"Abaeté":[[["Única",[["Lais de Castro Alv
 let aba='atr';
 function promotores(c){
  const [lst,outros]=PROM.c[c]||[[],[]],bh=c==='Belo Horizonte'?' bh':'';
- const nomes=l=>l.length?l.map(p=>'<div>'+esc(p[0])+(p[1]?' <em class="tag">substituto</em>':'')+'</div>').join(''):'<span class="vz">Ninguém na lista</span>';
+ const nomes=l=>l.length?l.map(p=>'<div data-p="'+esc(p[0])+'">'+esc(p[0])+(p[1]?' <em class="tag">substituto</em>':'')+'</div>').join(''):'<span class="vz">Ninguém na lista</span>';
  const linha=(r,l,ni,cl)=>'<div class="pr'+cl+'"><b>'+esc(r)+'</b><div>'+nomes(l)+(ni?'<em class="tag ni">promotoria não instalada</em>':'')+'</div></div>';
  return lst.map(g=>linha(g[0],g[1],g[2],bh)).join('')+outros.map(o=>linha(o[0],o[1],0,' bh')).join('')+
   '<p class="nota">Fonte: <a href="https://transparencia.mpmg.mp.br/links/gestao_de_pessoas/quadro_membros/ativos" target="_blank" rel="noopener">Portal da Transparência do MPMG</a>, lista de '+PROM.data+'. A lista mostra a lotação; não informa quem responde por promotoria sem nome.</p>';
@@ -342,7 +345,7 @@ let fechadas=[];
 // formulário do Google para avisos de erro: comarca e versão já vão preenchidas
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScMGeWlBgIv-eXpHw9qCiBH4BnHqyGZ-kgaUBk8c400pOPiwQ/viewform';
 function informarErro(comarca){
- const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.6.1'});
+ const q=new URLSearchParams({usp:'pp_url','entry.643747579':'0.7'});
  if(comarca)q.set('entry.1790211102',comarca);
  window.open(FORM+'?'+q,'_blank','noopener');
 }
@@ -390,16 +393,65 @@ for(const [ent,titulo] of [['1ª','1ª entrância'],['2ª','2ª entrância'],['E
  g.addEventListener('toggle',()=>{if(g.open)for(const o of listas.children)if(o!==g)o.open=false});
  listas.appendChild(g);
 }
+// promotores na busca: um resultado por lotação; quem está em duas promotorias aparece duas vezes
+const nomePromotoria=r=>r==='Única'?'Promotoria única':r.replace(/^(\d+ª)/,'$1 Promotoria');
+const PESSOAS=Object.entries(PROM.c).flatMap(([c,[lst,outros]])=>[...lst,...outros].flatMap(g=>g[1].map(p=>({c,nome:p[0],subst:p[1],lugar:nomePromotoria(g[0]),chave:' '+sem(p[0])}))))
+ .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+function buscarPromotores(q){
+ const partes=q.split(/\s+/),achados=PESSOAS.filter(p=>partes.every(x=>p.chave.includes(x)));
+ // primeiro os nomes em que o trecho começa uma palavra: "ana" traz Ana antes de Fernanda
+ const inicio=p=>partes.every(x=>p.chave.includes(' '+x));
+ return [...achados.filter(inicio),...achados.filter(p=>!inicio(p))];
+}
+// abre a comarca na aba Promotores, com o nome destacado e à vista
+function mostrarPromotor(p){
+ aba='pro';mostrar(p.c,true);
+ const els=[...document.querySelectorAll('#ficha [data-p]')].filter(e=>e.dataset.p===p.nome);
+ if(!els.length)return;
+ els.forEach(e=>e.classList.add('achado'));
+ const lado=document.getElementById('lado');
+ lado.scrollTop+=els[0].getBoundingClientRect().top-lado.getBoundingClientRect().top-lado.clientHeight/2;
+}
 document.getElementById('busca').oninput=e=>{
- const q=sem(e.target.value.trim()),out=[];
- if(q.length>1)for(const [c,v] of Object.entries(D)){
-  if(sem(c).includes(q))out.push([c,c]);
-  else for(const [m] of v.mun)if(sem(m).includes(q))out.push([c,m+' → comarca de '+c]);
+ const q=sem(e.target.value.trim()),r=document.getElementById('res'),lugares=[];
+ r.innerHTML='';if(q.length<2)return;
+ for(const [c,v] of Object.entries(D)){
+  if(sem(c).includes(q))lugares.push([c,c]);
+  else for(const [m] of v.mun)if(sem(m).includes(q))lugares.push([c,m+' → comarca de '+c]);
  }
- const r=document.getElementById('res');
- r.innerHTML=out.slice(0,12).map(o=>'<div class="r">'+esc(o[1])+'</div>').join('');
- [...r.children].forEach((el,i)=>el.onclick=()=>{r.innerHTML='';mostrar(out[i][0],true)});
+ const pessoas=buscarPromotores(q);
+ if(!lugares.length&&!pessoas.length){
+  r.innerHTML='<p class="nada">Nada encontrado. A busca só inclui promotores que a lista do MPMG de '+PROM.data+' traz em uma comarca. Quem está em coordenadorias, GAECO, Corregedoria e outros órgãos pode não aparecer.</p>';return;
+ }
+ const limite=lugares.length&&pessoas.length?5:12;
+ const grupo=(titulo,lista,html,abrir)=>{
+  if(!lista.length)return;
+  const g=document.createElement('div');g.innerHTML='<div class="grupo">'+titulo+'</div>';r.append(g);
+  const por=l=>{for(const o of l){const d=document.createElement('div');d.className='r';d.innerHTML=html(o);d.onclick=()=>{r.innerHTML='';abrir(o)};g.append(d)}};
+  por(lista.slice(0,limite));
+  if(lista.length>limite){
+   const b=document.createElement('button');b.type='button';b.className='mais';b.textContent='Mostrar todos ('+lista.length+')';
+   b.onclick=()=>{b.remove();por(lista.slice(limite))};g.append(b);
+  }
+ };
+ grupo('Comarcas e municípios',lugares,o=>esc(o[1]),o=>mostrar(o[0],true));
+ grupo('Promotores',pessoas,p=>esc(p.nome)+(p.subst?' <em class="tag">substituto</em>':'')+'<small>'+esc(p.lugar)+' · '+esc(p.c)+'</small>',mostrarPromotor);
 };
+// clique fora (ou Esc) encerra a pesquisa; só vale se o clique também começou fora (selecionar o texto digitado não encerra)
+{
+ const caixa=document.getElementById('busca'),res=document.getElementById('res');let comecouFora=false;
+ const fora=e=>!e.target.closest('#busca,#res');
+ const encerrar=()=>{caixa.value='';res.innerHTML='';caixa.blur()};
+ // na fase de captura: o mapa interrompe os cliques nas comarcas antes de chegarem ao documento
+ document.addEventListener('pointerdown',e=>{comecouFora=fora(e)},true);
+ document.addEventListener('click',e=>{
+  if(!comecouFora||!fora(e))return;
+  const pesquisando=caixa.value||document.activeElement===caixa;encerrar();
+  // no celular, tocar no mapa também baixa o painel, que tinha subido para a pesquisa
+  if(pesquisando&&celular.matches&&e.target.closest('#mapa'))painel(sel?'meio':'');
+ },true);
+ caixa.addEventListener('keydown',e=>{if(e.key==='Escape')encerrar()});
+}
 // Nomes conforme o zoom: as maiores comarcas têm prioridade e um nome nunca cobre outro
 const rotulos=L.layerGroup().addTo(mapa),regua=document.createElement('canvas').getContext('2d');
 let fila=null;
